@@ -1,0 +1,94 @@
+{
+  "services": {
+    "product": {
+      "url": "http://127.0.0.1:4003",
+      "routes": [
+        {
+          "path": "/products",
+          "methods": [
+            "get",
+            "post"
+          ],
+          "middlewares": []
+        },
+        {
+          "path": "/products/:productId",
+          "methods": [
+            "get"
+          ],
+          "middlewares": []
+        }
+      ]
+    },
+    "inventory": {
+      "url": "http://127.0.0.1:4004",
+      "routes": [
+        {
+          "path": "/inventory/:inventoryId",
+          "methods": [
+            "patch"
+          ],
+          "middlewares": [
+            "auth"
+          ]
+        },
+        {
+          "path": "/inventory/:inventoryId/details",
+          "methods": [
+            "get"
+          ],
+          "middlewares": [
+            "auth"
+          ]
+        }
+      ]
+    },
+    "user": {
+      "url": "http://127.0.0.1:4002",
+      "routes": [
+        {
+          "path": "/user/:userId",
+          "methods": [
+            "get"
+          ],
+          "middlewares": [
+            "auth"
+          ]
+        }
+      ]
+    },
+    "auth": {
+      "url": "http://127.0.0.1:4001",
+      "routes": [
+        {
+          "path": "/auth/registration",
+          "methods": [
+            "post"
+          ],
+          "middlewares": []
+        },
+        {
+          "path": "/auth/login",
+          "methods": [
+            "post"
+          ],
+          "middlewares": []
+        },
+        {
+          "path": "/auth/email-verification",
+          "methods": [
+            "post"
+          ],
+          "middlewares": []
+        },
+        {
+          "path": "/auth/token-verification",
+          "methods": [
+            "post"
+          ],
+          "middlewares": []
+        }
+      ]
+    }
+  }
+}
